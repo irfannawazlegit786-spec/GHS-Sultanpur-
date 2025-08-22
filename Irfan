@@ -1,0 +1,409 @@
+```jsx
+import React, { useState } from "react";
+
+const App = () => {
+  const [language, setLanguage] = useState("ur");
+  const [activeTab, setActiveTab] = useState("home");
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
+
+  // Events data
+  const events = [
+    { id: 1, title: "سالانہ تقریب", date: "2024-01-15", time: "10:00 AM", location: "اسکول ہال" },
+    { id: 2, title: "سائنس ایگزیبیشن", date: "2024-01-22", time: "9:00 AM", location: "لیب ہال" },
+    { id: 3, title: "کھیلوں کا مقابلہ", date: "2024-01-28", time: "2:00 PM", location: "سپورٹس گراؤنڈ" },
+    { id: 4, title: "والدین کا دن", date: "2024-02-05", time: "11:00 AM", location: "اسکول ہال" },
+  ];
+
+  // Gallery images
+  const galleryImages = [
+    "https://placehold.co/300x200/4f46e5/ffffff?text=سالانہ+تقریب",
+    "https://placehold.co/300x200/059669/ffffff?text=سائنس+ایگزیبیشن",
+    "https://placehold.co/300x200/dc2626/ffffff?text=کھیلوں+کا+مقابلہ",
+    "https://placehold.co/300x200/7c3aed/ffffff?text=کلاس+روم",
+    "https://placehold.co/300x200/ea580c/ffffff?text=لائبریری",
+    "https://placehold.co/300x200/0891b2/ffffff?text=لیب",
+  ];
+
+  // Notices data
+  const notices = [
+    { id: 1, title: "نیا تعلیمی سال شروع ہو گیا", date: "2024-01-01", content: "نیا تعلیمی سال 2024-25 کا آغاز ہو چکا ہے۔ تمام طلباء کو حاضری یقینی بنانی چاہیے۔" },
+    { id: 2, title: "سالانہ امتحانات کا شیڈول", date: "2024-01-10", content: "سالانہ امتحانات کا شیڈول جاری کر دیا گیا ہے۔ امتحانات 15 فروری سے شروع ہوں گے۔" },
+    { id: 3, title: "اسکول یونیفارم", date: "2024-01-12", content: "تمام طلباء کو اسکول یونیفارم میں آنا ضروری ہے۔ یونیفارم کی فہرست اسکول دفتر میں دستیاب ہے۔" },
+  ];
+
+  const handleInputChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert(language === "ur" ? "رابطہ فارم کامیابی سے جمع کر دیا گیا!" : "Contact form submitted successfully!");
+    setFormData({ name: "", email: "", phone: "", message: "" });
+  };
+
+  const t = (key) => {
+    const translations = {
+      home: { ur: "صفحہ اول", en: "Home" },
+      about: { ur: "ہمیں جانیں", en: "About" },
+      events: { ur: "واقعات", en: "Events" },
+      gallery: { ur: "تصاویر", en: "Gallery" },
+      notices: { ur: "نوٹس", en: "Notices" },
+      contact: { ur: "رابطہ", en: "Contact" },
+      language: { ur: "زبان", en: "Language" },
+      english: { ur: "انگلش", en: "English" },
+      urdu: { ur: "اردو", en: "Urdu" },
+      welcome: { 
+        ur: "وزیر اعظم ہائی اسکول سلطان پور میں خوش آمدید",
+        en: "Welcome to Government High School Sultanpur"
+      },
+      welcomeSub: { 
+        ur: "ہم علم، اخلاق اور قومی ہم آہنگی کو فروغ دیتے ہیں",
+        en: "We promote knowledge, ethics, and national harmony"
+      },
+      aboutTitle: { ur: "ہمیں جانیں", en: "About Us" },
+      aboutContent: { 
+        ur: "وزیر اعظم ہائی اسکول سلطان پور 1950 میں قائم کیا گیا تھا۔ ہم معیاری تعلیم، جدید سہولیات اور ایک محفوظ ماحول فراہم کرتے ہیں جہاں طلباء اپنی صلاحیتوں کو نکھار سکیں۔ ہمارے پاس ماہر اساتذہ، جدید لیبارٹریز، وسیع لائبریری اور کھیلوں کے میدان ہیں۔",
+        en: "Government High School Sultanpur was established in 1950. We provide quality education, modern facilities, and a safe environment where students can develop their talents. We have experienced teachers, modern laboratories, a spacious library, and sports grounds."
+      },
+      eventsTitle: { ur: "آئندہ واقعات", en: "Upcoming Events" },
+      noticesTitle: { ur: "نوٹس بورڈ", en: "Notice Board" },
+      galleryTitle: { ur: "تصاویر کی گیلری", en: "Photo Gallery" },
+      contactTitle: { ur: "ہم سے رابطہ کریں", en: "Contact Us" },
+      name: { ur: "نام", en: "Name" },
+      email: { ur: "ای میل", en: "Email" },
+      phone: { ur: "فون", en: "Phone" },
+      message: { ur: "پیغام", en: "Message" },
+      submit: { ur: "جمع کریں", en: "Submit" },
+      address: { ur: "پتہ", en: "Address" },
+      phoneLabel: { ur: "فون نمبر", en: "Phone Number" },
+      emailLabel: { ur: "ای میل ایڈریس", en: "Email Address" },
+      schoolAddress: { ur: "سلطان پور، ضلع سلطان پور", en: "Sultanpur, District Sultanpur" },
+      schoolPhone: { ur: "+92-300-1234567", en: "+92-300-1234567" },
+      schoolEmail: { ur: "info@ghssultanpur.edu.pk", en: "info@ghssultanpur.edu.pk" },
+    };
+    return translations[key][language];
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+      {/* Header */}
+      <header className="bg-white shadow-lg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center py-4">
+            <div className="flex items-center space-x-4 rtl:space-x-reverse">
+              <div className="bg-blue-600 text-white p-2 rounded-lg">
+                <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 3L2 12h3v8h14v-8h3l-10-9zm5 15h-10v-6h10v6z"/>
+                </svg>
+              </div>
+              <div>
+                <h1 className="text-2xl font-bold text-gray-800">وزیر اعظم ہائی اسکول</h1>
+                <p className="text-gray-600">{t("welcomeSub")}</p>
+              </div>
+            </div>
+            <div className="flex items-center space-x-6 rtl:space-x-reverse">
+              <button
+                onClick={() => setLanguage(language === "ur" ? "en" : "ur")}
+                className="flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+              >
+                <span>{t("language")}</span>
+                <span className="font-semibold">{language === "ur" ? "EN" : "اردو"}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Navigation */}
+      <nav className="bg-blue-600 text-white shadow-lg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex space-x-8 rtl:space-x-reverse">
+            {["home", "about", "events", "gallery", "notices", "contact"].map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`py-4 px-2 border-b-2 font-medium text-sm transition-colors ${
+                  activeTab === tab
+                    ? "border-white text-white"
+                    : "border-transparent text-blue-100 hover:text-white hover:border-blue-300"
+                }`}
+              >
+                {t(tab)}
+              </button>
+            ))}
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      {activeTab === "home" && (
+        <div className="relative">
+          <div className="absolute inset-0 bg-black opacity-20"></div>
+          <div className="relative bg-cover bg-center h-96" style={{ backgroundImage: "url('https://placehold.co/1920x400/3b82f6/ffffff?text=Government+High+School+Sultanpur')" }}>
+            <div className="h-full flex items-center justify-center text-center text-white">
+              <div>
+                <h2 className="text-4xl md:text-6xl font-bold mb-4">{t("welcome")}</h2>
+                <p className="text-xl md:text-2xl opacity-90">{t("welcomeSub")}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Main Content */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* About Section */}
+        {activeTab === "about" && (
+          <div className="bg-white rounded-xl shadow-lg p-8">
+            <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">{t("aboutTitle")}</h2>
+            <div className="prose max-w-none text-gray-700 leading-relaxed text-lg">
+              <p>{t("aboutContent")}</p>
+            </div>
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="text-center p-6 bg-blue-50 rounded-lg">
+                <div className="text-4xl font-bold text-blue-600 mb-2">1950</div>
+                <div className="text-gray-600">{language === "ur" ? "قیام" : "Established"}</div>
+              </div>
+              <div className="text-center p-6 bg-green-50 rounded-lg">
+                <div className="text-4xl font-bold text-green-600 mb-2">500+</div>
+                <div className="text-gray-600">{language === "ur" ? "طلباء" : "Students"}</div>
+              </div>
+              <div className="text-center p-6 bg-purple-50 rounded-lg">
+                <div className="text-4xl font-bold text-purple-600 mb-2">40+</div>
+                <div className="text-gray-600">{language === "ur" ? "اساتذہ" : "Teachers"}</div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Events Section */}
+        {activeTab === "events" && (
+          <div className="bg-white rounded-xl shadow-lg p-8">
+            <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">{t("eventsTitle")}</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {events.map((event) => (
+                <div key={event.id} className="border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow">
+                  <div className="flex items-center mb-4">
+                    <div className="bg-blue-100 p-3 rounded-lg">
+                      <svg className="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                      </svg>
+                    </div>
+                    <div className="mr-4 rtl:mr-0 rtl:ml-4">
+                      <h3 className="text-lg font-semibold text-gray-800">{event.title}</h3>
+                    </div>
+                  </div>
+                  <div className="space-y-2 text-gray-600">
+                    <div className="flex items-center">
+                      <svg className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2 text-gray-500" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                      </svg>
+                      <span>{event.date}</span>
+                    </div>
+                    <div className="flex items-center">
+                      <svg className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2 text-gray-500" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                      </svg>
+                      <span>{event.time}</span>
+                    </div>
+                    <div className="flex items-center">
+                      <svg className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2 text-gray-500" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                      </svg>
+                      <span>{event.location}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Gallery Section */}
+        {activeTab === "gallery" && (
+          <div className="bg-white rounded-xl shadow-lg p-8">
+            <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">{t("galleryTitle")}</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {galleryImages.map((image, index) => (
+                <div key={index} className="rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+                  <img
+                    src={image}
+                    alt={`Gallery ${index + 1}`}
+                    className="w-full h-64 object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Notices Section */}
+        {activeTab === "notices" && (
+          <div className="bg-white rounded-xl shadow-lg p-8">
+            <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">{t("noticesTitle")}</h2>
+            <div className="space-y-6">
+              {notices.map((notice) => (
+                <div key={notice.id} className="border-l-4 border-blue-500 pl-6 py-4 bg-gray-50 rounded-r-lg">
+                  <div className="flex justify-between items-start mb-2">
+                    <h3 className="text-xl font-semibold text-gray-800">{notice.title}</h3>
+                    <span className="text-sm text-gray-500 bg-gray-200 px-3 py-1 rounded-full">{notice.date}</span>
+                  </div>
+                  <p className="text-gray-700 leading-relaxed">{notice.content}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Contact Section */}
+        {activeTab === "contact" && (
+          <div className="bg-white rounded-xl shadow-lg p-8">
+            <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">{t("contactTitle")}</h2>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+              <div>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t("name")}</label>
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      required
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t("email")}</label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      required
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t("phone")}</label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleInputChange}
+                      required
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">{t("message")}</label>
+                    <textarea
+                      name="message"
+                      value={formData.message}
+                      onChange={handleInputChange}
+                      rows={5}
+                      required
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    ></textarea>
+                  </div>
+                  <button
+                    type="submit"
+                    className="w-full bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors font-semibold"
+                  >
+                    {t("submit")}
+                  </button>
+                </form>
+              </div>
+              <div className="space-y-8">
+                <div className="flex items-start space-x-4 rtl:space-x-reverse">
+                  <div className="bg-blue-100 p-3 rounded-lg">
+                    <svg className="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-800">{t("address")}</h3>
+                    <p className="text-gray-600 mt-1">{t("schoolAddress")}</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-4 rtl:space-x-reverse">
+                  <div className="bg-green-100 p-3 rounded-lg">
+                    <svg className="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-800">{t("phoneLabel")}</h3>
+                    <p className="text-gray-600 mt-1">{t("schoolPhone")}</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-4 rtl:space-x-reverse">
+                  <div className="bg-purple-100 p-3 rounded-lg">
+                    <svg className="w-6 h-6 text-purple-600" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-800">{t("emailLabel")}</h3>
+                    <p className="text-gray-600 mt-1">{t("schoolEmail")}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-gray-800 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+              <h3 className="text-xl font-bold mb-4">وزیر اعظم ہائی اسکول</h3>
+              <p className="text-gray-300 leading-relaxed">
+                {language === "ur" 
+                  ? "ہم طلباء کو علم، اخلاق اور قومی ہم آہنگی کے ساتھ تعلیم دینے کے لیے متعین ہیں۔"
+                  : "We are committed to educating students with knowledge, ethics, and national harmony."
+                }
+              </p>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold mb-4">{t("quickLinks")}</h3>
+              <ul className="space-y-2">
+                {["home", "about", "events", "gallery", "notices", "contact"].map((link) => (
+                  <li key={link}>
+                    <button
+                      onClick={() => setActiveTab(link)}
+                      className="text-gray-300 hover:text-white transition-colors"
+                    >
+                      {t(link)}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold mb-4">{t("contact")}</h3>
+              <div className="space-y-2 text-gray-300">
+                <p>📍 {t("schoolAddress")}</p>
+                <p>📞 {t("schoolPhone")}</p>
+                <p>✉️ {t("schoolEmail")}</p>
+              </div>
+            </div>
+          </div>
+          <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+            <p>&copy; {new Date().getFullYear()} {language === "ur" ? "وزیر اعظم ہائی اسکول سلطان پور" : "Government High School Sultanpur"}. {language === "ur" ? "تمام حقوق محفوظ ہیں۔" : "All rights reserved."}</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
+```
